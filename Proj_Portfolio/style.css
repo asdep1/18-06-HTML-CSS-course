@@ -20,6 +20,17 @@
     font-display: swap;
 }
 
+:root {
+    --bg-page: #f8f9fb;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+    --border-color: #e5e7eb;
+}
+
 html {
     line-height: 1.5;
     text-size-adjust: 100%;
@@ -28,7 +39,7 @@ html {
 }
 
 body {
-    color: #111827;
+    color: var(--text-main);
     min-height: 100vh;
 }
 
@@ -46,7 +57,7 @@ header {
     top: 0;
     z-index: 1;
     background-color: rgba(248, 249, 251, 0.9);
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .container {

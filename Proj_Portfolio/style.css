@@ -20,6 +20,13 @@
     font-display: swap;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+}
+
 :root {
     --bg-page: #f8f9fb;
     --bg-card: #ffffff;
@@ -173,6 +180,7 @@ section {
 .card-head {
     width: 100%;
     aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -360,4 +368,38 @@ footer p {
     margin-top: 32px;
     font-size: 13px;
     color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+    .nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .hero {
+        padding-top: 80px;
+        padding-bottom: 72px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .grid-projects {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .grid-about {
+        grid-template-columns: 1.2fr 1fr;
+    }
 }

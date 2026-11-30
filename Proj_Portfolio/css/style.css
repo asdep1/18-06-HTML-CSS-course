@@ -157,7 +157,7 @@ header {
     font-size: 15px;
     padding: 13px 26px;
     border-radius: 12px;
-    ransition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-secondary:hover {

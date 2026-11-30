@@ -1,8 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
 :root {
-    --primary-color: #004E89;
-    --primary-color-contrast : #0A192F;
-    --secondary-color: #F4E0D8;
-    --primary-background: #FFFFFF;
-    --secondary-background: #FAFAFA;
+  --bleu-ocean: #004E89;
+  --sable-rose: #F4E0D8;
+  --texte-fonce: #0A192F;
+  --fond: #FFFFFF;
+  --fond-sec: #FAFAFA;
+  
+  --radius-lg: 24px;
+  --radius-sm: 12px;
+  --shadow-douce: 0 12px 40px rgba(0, 78, 137, 0.08);
+  --transition: 0.3s ease;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--texte-fonce);
+  background-color: var(--fond);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--bleu-ocean);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; color: var(--bleu-ocean); }
+h3 { font-size: 1.5rem; }
+
+p { margin-bottom: 15px; }
+
+button, section#home a {
+  display: inline-block;
+  background-color: var(--bleu-ocean);
+  color: var(--fond);
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+button:hover, section#home a:hover {
+  background-color: var(--texte-fonce);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-douce);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+header .navbar {
+  width: 100%;
+  padding: 15px 20px;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+header .logo img {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+header .logo h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--texte-fonce, #333);
+}
+
+header .navbar-nav .nav-link {
+  font-weight: 600;
+  color: var(--texte-fonce, #333);
+  transition: var(--transition, all 0.3s ease);
+}
+
+header .navbar-nav .nav-link:hover, 
+header .navbar-nav .nav-link.active {
+  color: var(--bleu-ocean, #0077b6);
+}
+
+
+
+
+section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section#home {
+  max-width: 100%;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(10, 25, 47, 0.5), rgba(10, 25, 47, 0.7)), url('https://picsum.photos/1200/800') center/cover no-repeat;
+  color: var(--fond);
+}
+
+section#home h1 {
+  color: var(--fond);
+  max-width: 800px;
+}
+
+section#home .surfhorizon {
+  color: var(--sable-rose);
+}
+
+section#home .sub-title {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+section#home a {
+  background-color: var(--sable-rose);
+  color: var(--texte-fonce);
+}
+
+section#home a:hover {
+  background-color: var(--fond);
+}
+
+section#school img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-douce);
+}
+
+section#school ul {
+  list-style-position: inside;
+  padding: 20px 0;
+  font-weight: 600;
+}
+
+section#school li {
+  margin-bottom: 10px;
+  color: var(--bleu-ocean);
+}
+
+section#offre {
+  background-color: var(--fond-sec);
+  max-width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+section#offre > p {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px auto;
+}
+section#offre > h2 {
+  text-align: center;
+}
+
+section#offre {
+  display: flex;
+  flex-direction: column;
+}
+
+.offre {
+  background: var(--fond);
+  padding: 40px 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-douce);
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.offre:hover {
+  border-color: var(--sable-rose);
+  transform: translateY(-5px);
+}
+
+.offre h3 {
+  color: var(--texte-fonce);
+}
+
+.offre .price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 20px 0;
+  color: var(--bleu-ocean);
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.offre .price-amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.offre ul {
+  list-style: none;
+  flex-grow: 1;
+  margin-bottom: 30px;
+}
+
+.offre li {
+  padding-left: 25px;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.offre li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--sable-rose);
+  font-weight: bold;
+}
+
+.offre button {
+  width: 100%;
+}
+
+section#galerie > p { margin-bottom: 40px; }
+
+section#galerie > div {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+section#galerie > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+section#galerie > div > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+section#galerie img {
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+section#galerie img:hover {
+  transform: scale(0.98);
+}
+
+section#contact > div {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  background: var(--sable-rose);
+  padding: 40px 20px;
+  border-radius: var(--radius-lg);
+}
+
+form {
+  background: var(--fond);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-douce);
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--texte-fonce);
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  font-family: inherit;
+  background: var(--fond-sec);
+  transition: var(--transition);
+}
+
+form input:focus, form textarea:focus {
+  border-color: var(--bleu-ocean);
+  background: var(--fond);
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+section#contact ul {
+  list-style: none;
+  margin: 20px 0 30px 0;
+}
+
+section#contact li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.social-button {
+  display: inline-block;
+  margin-right: 15px;
+  background: var(--fond);
+  padding: 15px;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.social-button:hover {
+  transform: translateY(-3px);
+  background: var(--bleu-ocean);
+}
+
+.social-button img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+footer {
+  background-color: var(--texte-fonce);
+  color: var(--fond-sec);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  font-size: 0.9rem;
+}
+
+footer .legal a {
+  color: var(--sable-rose);
+  text-decoration: none;
+  margin: 0 10px;
+  transition: var(--transition);
+}
+
+footer .legal a:hover {
+  text-decoration: underline;
+}
+
+
+@media (min-width: 768px) {
+  header {
+    justify-content: space-between;
+    padding: 20px 50px;
+  }
+
+  h1 { font-size: 3.5rem; }
+  
+  section#school {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+  }
+  section#school img { margin-bottom: 0; }
+  section#school > div:nth-child(2) { grid-column: 2; grid-row: 1; }
+  section#school > p, section#school > ul { grid-column: 2; }
+
+  section#offre {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  section#offre > h2, section#offre > p {
+    grid-column: 1 / -1;
+  }
+  .offre { margin-bottom: 0; }
+
+  section#galerie > div {
+    flex-direction: row;
+    height: 500px;
+  }
+  section#galerie > div > div {
+    flex: 1;
+  }
+  section#galerie > div > div > div {
+    flex-direction: row;
+    height: 50%;
+  }
+  section#galerie > div > div > img {
+    height: calc(50% - 7.5px);
+  }
+
+  section#contact > div {
+    flex-direction: row;
+    padding: 60px;
+    align-items: center;
+  }
+  section#contact > div > div {
+    flex: 1;
+  }
+  
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px 50px;
+  }
+}

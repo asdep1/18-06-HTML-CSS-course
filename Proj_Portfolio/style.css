@@ -99,6 +99,10 @@ header {
     font-weight: 600;
 }
 
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
 .hero {
     padding-top: 48px;
     padding-bottom: 48px;
@@ -136,6 +140,12 @@ header {
     font-size: 15px;
     padding: 14px 28px;
     border-radius: 12px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
@@ -147,7 +157,13 @@ header {
     font-size: 15px;
     padding: 13px 26px;
     border-radius: 12px;
+    ransition: border-color 0.2s ease, transform 0.2s ease;
 }
+
+.btn-secondary:hover {
+      border-color: var(--text-main);
+      transform: translateY(-2px);
+    }
 
 section {
     padding-top: 40px;
@@ -175,6 +191,12 @@ section {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
 }
 
 .card-head {

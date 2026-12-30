@@ -244,6 +244,13 @@ section {
     margin-bottom: 12px;
 }
 
+.box a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-block;
+}
+
 .box p:last-child {
     margin-bottom: 0;
 }
